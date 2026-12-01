@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 🎄</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #082c20, #17633c, #092e20);
+    }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        width: min(430px, 100%);
+        padding: 25px 18px;
+        background: #fffdf4;
+        border: 5px solid #d9ae50;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 60px #0007;
+    }
+
+    h1 {
+        color: #b51f2a;
+        font-size: 27px;
+        margin: 5px 0;
+    }
+
+    .subtitle {
+        color: #526a59;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .tree-area {
+        position: relative;
+        width: 300px;
+        height: 340px;
+        max-width: 100%;
+        margin: auto;
+        background: linear-gradient(#e8f5e9, #f9f0d8);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .tree-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ornament {
+        position: absolute;
+        font-size: 33px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 4px 4px #0004);
+        transition: transform .25s ease;
+        animation: sparkle 2s infinite ease-in-out;
+        z-index: 5;
+    }
+
+    .ornament:hover {
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    @keyframes sparkle {
+        0%, 100% { filter: drop-shadow(0 2px 3px #0003); }
+        50% { filter: drop-shadow(0 0 12px #ffd166); }
+    }
+
+    .star { left: 50%; top: 8%; }
+    .ball { left: 32%; top: 43%; }
+    .bell { left: 49%; top: 61%; }
+    .gift { left: 62%; top: 83%; }
+
+    .instruction {
+        margin: 15px 0;
+        font-size: 14px;
+        color: #17633c;
+        font-weight: bold;
+    }
+
+    .popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.75);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+    }
+
+    .popup.active {
+        display: flex;
+    }
+
+    .popup-content {
+        position: relative;
+        width: min(420px, 100%);
+        background: #fffdf5;
+        border: 4px solid #d9ae50;
+        border-radius: 22px;
+        padding: 25px 18px;
+        text-align: center;
+        animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+        from {
+            transform: scale(.7);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .close {
+        position: absolute;
+        right: 12px;
+        top: 10px;
+        border: none;
+        background: #b51f2a;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 19px;
+        cursor: pointer;
+    }
+
+    .popup-icon {
+        font-size: 43px;
+        margin: 5px;
+    }
+
+    .popup h2 {
+        color: #b51f2a;
+        font-size: 24px;
+        margin: 8px 0;
+    }
+
+    .popup p {
+        color: #49634f;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    video {
+        width: 100%;
+        max-height: 260px;
+        border-radius: 14px;
+        background: #111;
+        margin: 12px 0;
+        object-fit: contain;
+    }
+
+    .close-bottom {
+        background: #17633c;
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .footer {
+        color: #9c8658;
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    .snow {
+        position: fixed;
+        top: -20px;
+        color: white;
+        pointer-events: none;
+        z-index: 0;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+
+    <h1>🎄 Merry Christmas! 🎄</h1>
+
+    <p class="subtitle">
+        A little Christmas surprise is waiting for you!
+    </p>
+
+    <div class="tree-area">
+        <!-- CHRISTMAS TREE -->
+        <svg class="tree-svg" viewBox="0 0 300 340">
+
+        <path d="M150 25 L95 110 H120 L65 180
+        H105 L45 260 H255 L195 180
+        H235 L180 110 H205Z"
+        fill="#08743f" stroke="#07532e" stroke-width="3"/>
+
+        <path d="M150 25 L95 110 H120 L65 180
+        H105 L45 260"
+        fill="none" stroke="#35a765" stroke-width="5"/>
+
+        <rect x="132" y="260" width="36" height="45"
+        fill="#87512d" rx="4"/>
+
+        <ellipse cx="150" cy="305" rx="100" ry="10"
+        fill="#d7e9d7"/>
+
+        <g fill="#ffd166">
+            <circle cx="150" cy="105" r="4"/>
+            <circle cx="105" cy="160" r="4"/>
+            <circle cx="200" cy="180" r="4"/>
+            <circle cx="145" cy="220" r="4"/>
+            <circle cx="85" cy="240" r="4"/>
+            <circle cx="220" cy="240" r="4"/>
+        </g>
+
+        <g fill="white">
+            <circle cx="40" cy="70" r="3"/>
+            <circle cx="265" cy="95" r="4"/>
+            <circle cx="30" cy="190" r="3"/>
+            <circle cx="270" cy="210" r="3"/>
+        </g>
+
+        </svg>
+
+        <!-- FOUR  ORNAMENTS -->
+        <button class="ornament star"
+        onclick="openPopup(0)" aria-label="Open star greeting">
+        ⭐
+        </button>
+
+        <button class="ornament ball"
+        onclick="openPopup(1)" aria-label="Open bauble greeting">
+        🔴
+        </button>
+
+        <button class="ornament gift"
+        onclick="openPopup(2)" aria-label="Open gift greeting">
+        🎁
+        </button>
+
+        <button class="ornament bell"
+        onclick="openPopup(3)" aria-label="Open bell greeting">
+        🔔
+        </button>
+
+    </div>
+
+    <div class="instruction">
+        ✨ Click any Christmas ornament to open your surprise! ✨
+    </div>
+
+    <div class="footer">
+        Made with ❤️ and Christmas magic
+    </div>
+
+    </div>
+
+
+    <!-- POPUP -->
+    <div class="popup" id="popup" onclick="outsideClose(event)">
+
+    <div class="popup-content">
+
+        <button class="close" onclick="closePopup()">×</button>
+
+        <div class="popup-icon" id="popupIcon">⭐</div>
+
+        <h2 id="popupTitle">Merry Christmas!</h2>
+
+        <p id="popupMessage">
+        Wishing you a wonderful Christmas!
+        </p>
+
+        <video id="popupVideo"
+        controls
+        playsinline
+        preload="metadata">
+        Your browser does not support video.
+        </video>
+
+        <button class="close-bottom" onclick="closePopup()">
+        Close ❤️
+        </button>
+
+    </div>
+    </div>
+    
+    <script>
+    const greetings = [
+
+    {
+        icon: "⭐",
+        title: "A Star for You!",
+        message: "May your life shine as brightly as the Christmas star. Wishing you love, joy and endless blessings!",
+        video: "videos/christmas-star.mp4"
+    },
+
+    {
+        icon: "🔴",
+        title: "Christmas Love!",
+        message: "May your heart be filled with warmth, happiness and beautiful memories this Christmas!",
+        video: "videos/christmas-love.mp4"
+    },
+
+    {
+        icon: "🎁",
+        title: "A Special Gift!",
+        message: "May this season bring you unexpected blessings, wonderful surprises and countless reasons to smile!",
+        video: "videos/christmas-gift.mp4"
+    },
+
+    {
+        icon: "🔔",
+        title: "Christmas Cheer!",
+        message: "May the sound of Christmas bells bring peace, laughter and happiness to you and your family!",
+        video: "videos/christmas-bells.mp4"
+    }
+
+    ];
+
+    const popup = document.getElementById("popup");
+    const video = document.getElementById("popupVideo");
+
+    function openPopup(index) {
+
+    const greeting = greetings[index];
+
+    document.getElementById("popupIcon").textContent =
+        greeting.icon;
+
+    document.getElementById("popupTitle").textContent =
+        greeting.title;
+
+    document.getElementById("popupMessage").textContent =
+        greeting.message;
+
+    // Stop any previous video
+    video.pause();
+
+    // Load the selected greeting video
+    video.src = greeting.video;
+    video.load();
+
+    popup.classList.add("active");
+
+    }
+
+    function closePopup() {
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    popup.classList.remove("active");
+
+    }
+
+    function outsideClose(event) {
+
+    if (event.target === popup) {
+        closePopup();
+    }
+
+    }
+
+    /* CLOSE WITH ESCAPE KEY */
+
+    document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closePopup();
+    }
+    });
+
+    /* FALLING SNOW */
+    for (let i = 0; i < 35; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = (-Math.random() * 10) + "s";
+
+    document.body.appendChild(snow);
+
+    }
+
+    </script>
+
+</body>
+</html>
